@@ -6,7 +6,7 @@ from pathlib import Path
 from collections import Counter
 from janome.tokenizer import Tokenizer
 
-# 入力ファイルの場所
+# 入力ファイル
 filename = Path(__file__).resolve().parent / "jawiki-country.json.gz"
 
 
@@ -89,7 +89,7 @@ with gzip.open(filename, "rt", encoding="utf-8") as f:
 
         article = json.loads(line)
 
-        # 上のやつを使いマークアップを取り除く
+        # マークアップを取り除く
         text = text_cleaner(article["text"])
 
         # 文章を1行ずつ形態素解析する
@@ -100,7 +100,7 @@ with gzip.open(filename, "rt", encoding="utf-8") as f:
 
             for token in t.tokenize(line):
 
-                # 品詞を取得する
+                # 品詞を取得
                 pos = token.part_of_speech.split(",")[0]
 
                 # 記号と空白を除いて出現回数を数える
