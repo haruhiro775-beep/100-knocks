@@ -9,7 +9,7 @@ from janome.tokenizer import Tokenizer
 target = Path(__file__).resolve().parent / "jawiki-country.json.gz"
 
 
-# マークアップ除去
+# wiki特有のマークアップ除去
 def text_cleaner(text):
 
     # HTMLコメントを削除
@@ -46,7 +46,7 @@ with gzip.open(target, "rt", encoding="utf-8") as f:
 
         article = json.loads(line)
 
-        # マークアップを除去
+        # マークアップを除去（上のやつ）
         cleaned = text_cleaner(article["text"])
 
         # 形態素解析
