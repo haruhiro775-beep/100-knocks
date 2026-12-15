@@ -1,6 +1,3 @@
-
-# 36. 単語の出現頻度
-
 import gzip
 import html
 import json
@@ -92,7 +89,7 @@ with gzip.open(filename, "rt", encoding="utf-8") as f:
 
         article = json.loads(line)
 
-        # マークアップを取り除く
+        # 上のやつを使いマークアップを取り除く
         text = text_cleaner(article["text"])
 
         # 文章を1行ずつ形態素解析する
